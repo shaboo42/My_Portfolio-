@@ -51,19 +51,19 @@ export default function Contact() {
     e.preventDefault();
     setStatus("loading");
     setErrMsg("");
-    // try {
-    //   const res  = await fetch("/api/contact", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify(form),
-    //   });
     try {
-      // "/api/contact" hata kar apna poora Render ka link aur "/api/contact" dono likhna hai
-      const res  = await fetch("https://my-portfolio-ig8m.onrender.com/api/contact", {
+      const res  = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+    // try {
+    //   // "/api/contact" hata kar apna poora Render ka link aur "/api/contact" dono likhna hai
+    //   const res  = await fetch("https://my-portfolio-ig8m.onrender.com/api/contact", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify(form),
+    //   });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setStatus("success");
