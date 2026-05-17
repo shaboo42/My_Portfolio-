@@ -51,8 +51,15 @@ export default function Contact() {
     e.preventDefault();
     setStatus("loading");
     setErrMsg("");
+    // try {
+    //   const res  = await fetch("/api/contact", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify(form),
+    //   });
     try {
-      const res  = await fetch("/api/contact", {
+      // "/api/contact" hata kar apna poora Render ka link aur "/api/contact" dono likhna hai
+      const res  = await fetch("https://my-portfolio-ig8m.onrender.com/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
