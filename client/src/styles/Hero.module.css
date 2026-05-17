@@ -1,0 +1,365 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient orbs — autumn warmth */
+.orb1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(193,68,14,0.09) 0%, transparent 70%);
+  top: -140px; left: -200px;
+  pointer-events: none;
+}
+.orb2 {
+  position: absolute;
+  width: 440px; height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,135,58,0.06) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Text side ─────────────────────────────────────── */
+.text { flex: 1; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeInDown 0.4s var(--ease-out) 0.1s forwards;
+}
+
+.badgeDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  animation: heartbeat 2.8s ease-in-out infinite;
+}
+
+.greeting {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  opacity: 0;
+  animation: fadeInUp 0.4s var(--ease-out) 0.2s forwards;
+  margin-bottom: 6px;
+}
+
+/* Name: amber-to-cream gradient — like a leaf catching light */
+.name {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, #f5ede0 0%, #e8873a 45%, #f5ede0 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  animation:
+    fadeInUp 0.45s var(--ease-out) 0.3s forwards,
+    gradientShift 8s ease-in-out infinite 1.5s;
+  margin-bottom: 12px;
+}
+
+.role {
+  font-family: var(--font-head);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  opacity: 0;
+  animation: fadeInUp 0.45s var(--ease-out) 0.4s forwards;
+  margin-bottom: 18px;
+}
+
+/* Accent only on the role keyword */
+.roleAccent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 460px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: fadeInUp 0.45s var(--ease-out) 0.5s forwards;
+  margin-bottom: 36px;
+}
+
+.tagline strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* CTA buttons */
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeInUp 0.45s var(--ease-out) 0.6s forwards;
+  margin-bottom: 36px;
+}
+
+/* Primary CTA — accent, conversion point */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  background: var(--accent);
+  color: #080a0e;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  box-shadow: 0 4px 20px rgba(193,68,14,0.28), 0 2px 0 rgba(0,0,0,0.5);
+  transform-style: preserve-3d;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-3px) translateZ(4px);
+  box-shadow: 0 12px 36px rgba(193,68,14,0.45), 0 2px 0 rgba(0,0,0,0.5);
+  background: var(--accent-hover);
+}
+
+.btnPrimary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(193,68,14,0.18);
+}
+
+/* Secondary CTA — neutral */
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.arrowHover {
+  display: inline-block;
+  transform: translateX(-4px);
+  opacity: 0;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+
+.btnSecondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.btnSecondary:hover .arrowHover {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Tech pills — JetBrains Mono, neutral */
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  opacity: 0;
+  animation: fadeInUp 0.45s var(--ease-out) 0.72s forwards;
+}
+
+.techPill {
+  padding: 4px 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.techPill:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ── Avatar side ───────────────────────────────────── */
+.imageWrap {
+  flex-shrink: 0;
+  position: relative;
+  opacity: 0;
+  perspective: 800px;
+  animation:
+    scaleIn 0.6s var(--ease-out) 0.35s forwards,
+    float   5s ease-in-out 1s infinite;
+}
+
+.glowRing {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(193,68,14,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.avatarFrame {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--accent), rgba(232,135,58,0.6) 30%, transparent 50%, rgba(139,69,19,0.4) 70%, transparent 85%, var(--accent));
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+.imageWrap:hover .avatarFrame {
+  transform: rotateY(-6deg) rotateX(4deg) translateZ(10px);
+  box-shadow: 18px 18px 56px rgba(0,0,0,0.7), -4px -4px 20px rgba(193,68,14,0.12);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-surface);
+  border: 3px solid var(--bg);
+}
+
+/* ── Ember particles ──────────────────────────────── */
+.embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,135,58,0.9) 0%, rgba(193,68,14,0.4) 60%, transparent 100%);
+  animation: emberDrift 6s var(--ease-in) infinite;
+}
+
+.ember:nth-child(1) { width: 5px; height: 5px; left: 15%; bottom: 20%; animation-delay: 0s;   animation-duration: 7s; }
+.ember:nth-child(2) { width: 3px; height: 3px; left: 35%; bottom: 15%; animation-delay: 1.5s; animation-duration: 5.5s; animation-name: emberDrift2; }
+.ember:nth-child(3) { width: 4px; height: 4px; left: 60%; bottom: 25%; animation-delay: 3s;   animation-duration: 8s; }
+.ember:nth-child(4) { width: 3px; height: 3px; left: 75%; bottom: 18%; animation-delay: 0.8s; animation-duration: 6s; animation-name: emberDrift2; }
+.ember:nth-child(5) { width: 5px; height: 5px; left: 88%; bottom: 30%; animation-delay: 2.2s; animation-duration: 7.5s; }
+
+/* Scroll hint */
+.scrollHint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fadeIn 1s ease 1.2s both;
+  z-index: 1;
+}
+
+.mouse {
+  width: 20px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.wheel {
+  width: 2px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: scrollDot 1.8s ease infinite;
+}
+
+@keyframes scrollDot {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0.7); }
+  14%       { transform: scale(1.3);  box-shadow: 0 0 0 5px rgba(34,197,94,0.3); }
+  28%       { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0); }
+  42%       { transform: scale(1.15); box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+  70%       { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .inner { flex-direction: column-reverse; text-align: center; gap: 48px; }
+  .tagline { margin: 0 auto 36px; }
+  .cta { justify-content: center; }
+  .techRow { justify-content: center; }
+  .avatarFrame { width: 220px; height: 220px; }
+  .badge { margin: 0 auto 24px; }
+}

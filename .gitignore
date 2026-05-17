@@ -1,0 +1,12 @@
+# Ignore node_modules in any folder or subfolder
+**/node_modules/
+
+# Ignore env files in any folder
+**/.env
+
+# Ignore React/Vite build folders
+client/build/
+client/dist/
+
+# Ignore Mac system files (optional but good practice)
+.DS_Store

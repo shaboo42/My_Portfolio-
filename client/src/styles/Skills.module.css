@@ -1,0 +1,65 @@
+.section { background: rgba(255,255,255,0.005); }
+
+.groups {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.group { scroll-margin-top: 100px; }
+
+.groupLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* All skill tags: JetBrains Mono, neutral */
+.tag {
+  padding: 7px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.2s var(--ease-out),
+    color        0.2s var(--ease-out),
+    transform    0.2s var(--ease-out),
+    box-shadow   0.2s var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+.tag:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+  transform: translateY(-3px) translateZ(4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45), 0 0 12px rgba(193,68,14,0.15);
+}
+
+/* Certifications — accent highlight (deliberate eye-guide) */
+.tagHighlight {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.tagHighlight:hover {
+  background: rgba(193,68,14,0.2);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  box-shadow: 0 8px 20px rgba(193,68,14,0.18);
+}

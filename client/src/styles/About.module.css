@@ -1,0 +1,275 @@
+.bento {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 14px;
+  perspective: 1200px;
+}
+
+/* ── Base card ─────────────────────────────────────── */
+.card {
+  background: var(--bg-raised);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition:
+    border-color 0.25s var(--ease-out),
+    transform    0.35s var(--ease-out),
+    box-shadow   0.35s var(--ease-out),
+    background   0.25s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Left accent border — visual rhythm across all cards */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  border-radius: 4px 0 0 4px;
+  opacity: 0.35;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.card:hover::before { opacity: 0.85; }
+
+/* Top-edge light — warm */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(200,140,80,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  transform: rotateX(3deg) rotateY(-3deg) translateY(-4px) translateZ(6px);
+  box-shadow: var(--shadow-3d);
+  background: #3a2010;
+}
+
+/* ── Bio card: spans 2 columns ─────────────────────── */
+.cardBio { grid-column: span 2; }
+
+.bioHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.bioName {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.bioBadge {
+  display: inline-block;
+  padding: 2px 9px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bioText {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.bioText strong { color: var(--text-primary); font-weight: 500; }
+
+.bioTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bioTag {
+  padding: 4px 11px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.2px;
+}
+
+/* ── Stat cards — accent on numbers (conversion metrics) */
+.cardStat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 140px;
+  padding: 24px;
+}
+
+/* The metric number: accent + mono = deliberate eye-guide */
+.statNum {
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+
+.statPlus {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.statGlow {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(193,68,14,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── CV card ───────────────────────────────────────── */
+.cardCV {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: #2e1a0a;
+  border-color: rgba(193,68,14,0.25);
+}
+
+.cardCV:hover { border-color: var(--accent-border); }
+
+.cvIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.cvTitle {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cvSub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Download CV — accent conversion button */
+.cvBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 9px 18px;
+  background: var(--accent);
+  color: #080a0e;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  box-shadow: 0 4px 16px rgba(193,68,14,0.22);
+}
+
+.cvBtn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(193,68,14,0.4);
+}
+
+.cvBtn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(193,68,14,0.14);
+}
+
+/* ── Stat card link ────────────────────────────────── */
+.cardStatLink {
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  transition:
+    border-color 0.25s var(--ease-out),
+    transform    0.35s var(--ease-out),
+    box-shadow   0.35s var(--ease-out);
+}
+
+.cardStatLink:hover {
+  transform: rotateX(3deg) rotateY(-3deg) translateY(-4px) translateZ(6px) scale(1.02);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-3d), 0 0 28px rgba(193,68,14,0.15);
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .cardBio { grid-column: span 2; }
+}
+
+@media (max-width: 580px) {
+  .bento { grid-template-columns: 1fr; }
+  .cardBio { grid-column: span 1; }
+  .cardStat { min-height: 110px; }
+}

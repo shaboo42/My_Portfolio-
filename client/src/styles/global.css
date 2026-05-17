@@ -1,0 +1,267 @@
+/* Fonts loaded via <link> in index.html */
+
+:root {
+  /* ── Autumn background scale ── */
+  --bg:            #1a0f08;
+  --bg-surface:    #221408;
+  --bg-raised:     #2e1c0e;
+  --bg-glass:      rgba(200, 120, 50, 0.1);
+  --bg-glass-hover:rgba(200, 120, 50, 0.16);
+  --bg-input:      rgba(200, 140, 80, 0.07);
+  --bg-input-focus:rgba(200, 140, 80, 0.12);
+
+  /* ── Autumn accent: burnt sienna ── */
+  --accent:        #c1440e;
+  --accent-hover:  #e8873a;
+  --accent-dim:    rgba(193, 68, 14, 0.14);
+  --accent-glow:   rgba(193, 68, 14, 0.25);
+  --accent-border: rgba(193, 68, 14, 0.35);
+
+  /* ── Warm text scale — improved contrast ── */
+  --text-primary:  #f5ede0;
+  --text-secondary:#b09880;
+  --text-muted:    #5a4535;
+
+  /* ── Warm borders ── */
+  --border:        rgba(200, 140, 80, 0.12);
+  --border-hover:  rgba(200, 140, 80, 0.28);
+
+  /* ── Typography ── */
+  --font-head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Radii ── */
+  --radius-sm: 6px;
+  --radius:    12px;
+  --radius-lg: 18px;
+
+  /* ── Snappy cubic-bezier ── */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:    cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Shadows ── */
+  --shadow-glass: 0 4px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(200,140,80,0.07);
+  --shadow-card:  0 20px 60px rgba(0,0,0,0.65);
+  --shadow-3d:    0 28px 72px rgba(0,0,0,0.75), 0 6px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(200,140,80,0.1);
+  --shadow-accent:0 0 32px rgba(193,68,14,0.22);
+  --perspective:  1000px;
+}
+
+/* ─── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ─── Custom scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb {
+  background: rgba(193,68,14,0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(232,135,58,0.6); }
+
+/* ─── Selection highlight ────────────────────────────── */
+::selection {
+  background: rgba(232,135,58,0.3);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 100% 60% at 50% -5%,  rgba(193,68,14,0.18)  0%, transparent 65%),
+    radial-gradient(ellipse 60%  50% at 90% 95%,  rgba(232,135,58,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 50%  40% at 5%  85%,  rgba(160,80,20,0.12)  0%, transparent 55%),
+    radial-gradient(ellipse 40%  30% at 70% 50%,  rgba(193,68,14,0.06)  0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Grain texture overlay ──────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: var(--font-body); }
+section { padding: 110px 0; position: relative; z-index: 1; }
+
+/* ─── Section divider ────────────────────────────────── */
+section + section::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,140,80,0.15) 30%, rgba(200,140,80,0.15) 70%, transparent);
+}
+
+/* ─── Layout ─────────────────────────────────────────── */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Section label ──────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+  margin-bottom: 14px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--accent-hover);
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin-bottom: 0;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Glass card utility ─────────────────────────────── */
+.glass {
+  background: var(--bg-raised);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ─── 3D tilt card ───────────────────────────────────── */
+.tilt-wrap { perspective: var(--perspective); }
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  transform: rotateX(4deg) rotateY(-4deg) translateZ(8px);
+  box-shadow: var(--shadow-3d);
+}
+
+/* ─── Scroll reveal ──────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ─── Keyframes ──────────────────────────────────────── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0   rgba(193,68,14,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(193,68,14,0); }
+  100% { box-shadow: 0 0 0 0   rgba(193,68,14,0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0.7); }
+  14%       { transform: scale(1.25); box-shadow: 0 0 0 4px rgba(34,197,94,0.3); }
+  28%       { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0); }
+  42%       { transform: scale(1.15); box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+  70%       { transform: scale(1);    box-shadow: 0 0 0 0   rgba(34,197,94,0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes trackDraw {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes accentPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+/* Ember drift — slow floating glow dots */
+@keyframes emberDrift {
+  0%   { transform: translateY(0)   translateX(0)   scale(1);   opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-120px) translateX(20px) scale(0.4); opacity: 0; }
+}
+@keyframes emberDrift2 {
+  0%   { transform: translateY(0)   translateX(0)   scale(1);   opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100px) translateX(-15px) scale(0.3); opacity: 0; }
+}
