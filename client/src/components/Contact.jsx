@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import useReveal from "../hooks/useReveal";
 import styles from "../styles/Contact.module.css";
 
 const INITIAL = { name: "", email: "", message: "" };
+const API = process.env.REACT_APP_API_URL || "";
 
 const contactItems = [
   {
@@ -44,6 +45,11 @@ export default function Contact() {
   const [status, setStatus] = useState(null);
   const [errMsg, setErrMsg] = useState("");
 
+  // Ping server on mount to wake Render from cold start
+  useEffect(() => {
+    fetch(`${API}/api/health`).catch(() => {});
+  }, []);
+
   const handleChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -51,7 +57,6 @@ export default function Contact() {
     e.preventDefault();
     setStatus("loading");
     setErrMsg("");
-    const API = process.env.REACT_APP_API_URL || "";
     try {
       const res = await fetch(`${API}/api/contact`, {
         method: "POST",

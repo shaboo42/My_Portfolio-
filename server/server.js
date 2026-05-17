@@ -13,16 +13,23 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) callback(null, true);
-    else callback(new Error("Not allowed by CORS"));
-  }
+    // Allow requests with no origin (mobile apps, curl, etc)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    console.log("Blocked by CORS:", origin);
+    callback(new Error("Not allowed by CORS"));
+  },
+  methods: ["GET", "POST"],
+  credentials: true
 }));
 app.use(express.json());
 
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
-  port: 587,
-  secure: false,
+  // port: 587,
+  // secure: false,
+  port: 465,
+  secure: true,
   auth: {
     user: process.env.GMAIL_USER,
     pass: process.env.GMAIL_APP_PASSWORD,
@@ -35,6 +42,9 @@ transporter.verify((err) => {
   if (err) console.error("SMTP connection error:", err.message);
   else console.log("SMTP ready — emails will be delivered.");
 });
+
+// Health check — keeps Render awake
+app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 // ── Contact endpoint ──────────────────────────────────
 app.post("/api/contact", async (req, res) => {
